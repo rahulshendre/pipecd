@@ -1,0 +1,48 @@
+# {{ site.Title }}
+
+> PipeCD is a GitOps continuous delivery tool. You describe a deployment in an application configuration file in Git, and an agent named `piped` runs it on platforms such as Kubernetes, Terraform, and Amazon ECS.
+
+The configuration files are different in v0 and v1. Check which version the project uses before you write or change one:
+
+- v0: an application has one kind per platform, such as `kind: KubernetesApp` or `kind: TerraformApp`. The `piped` configuration has `platformProviders`.
+- v1: an application has `kind: Application` with `spec.plugins`. The `piped` configuration has `plugins`, and the platforms are `deployTargets` inside them.
+{{- /* The pages to start with. A page that a version doesn't have is skipped. */}}
+{{- $start := slice
+  "overview"
+  "concepts"
+  "quickstart"
+  "plugins/official"
+  "user-guide/managing-application/defining-app-configuration"
+  "user-guide/managing-application/customizing-deployment"
+  "user-guide/managing-application/configuration-reference"
+  "user-guide/configuration-reference"
+  "user-guide/managing-piped/configuration-reference"
+  "user-guide/managing-controlplane/configuration-reference"
+  "user-guide/command-line-tool"
+  "migrating-from-v0-to-v1"
+  "faq"
+}}
+{{- range $section := sort site.Sections "Section" "desc" }}
+{{- with .OutputFormats.Get "llms" }}
+{{- $version := strings.TrimPrefix "docs-" $section.Section }}
+{{- $major := index (split $version ".") 0 }}
+
+## PipeCD {{ $version }}
+
+- [All {{ $version }} pages]({{ .Permalink }}): The full index of the {{ $version }} docs.
+{{- range $start }}
+{{- with site.GetPage (print "/" $section.Section "/" .) }}
+{{ partial "llms-link.llms.txt" . }}
+{{- end }}
+{{- end }}
+- [Examples for {{ $major }}](https://github.com/pipe-cd/examples/tree/master/{{ $major }}): Application configurations that you can copy.
+{{- end }}
+{{- end }}
+
+## Other resources
+
+- [Source code](https://github.com/pipe-cd/pipecd): The `piped`, Control Plane, `pipectl`, and official plugin code.
+- [Releases](https://github.com/pipe-cd/pipecd/releases): Release notes and binaries.
+- [Community plugins](https://github.com/pipe-cd/community-plugins): Plugins for v1 maintained by the community.
+- [Docs MCP server](https://github.com/pipe-cd/docs-mcp-server): Search the docs from an MCP client.
+- [Blog]({{ absURL "blog/" }}): Release announcements and design posts.

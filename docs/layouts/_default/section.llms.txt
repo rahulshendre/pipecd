@@ -1,0 +1,29 @@
+{{- $version := strings.TrimPrefix "docs-" .Section -}}
+# {{ site.Title }} {{ $version }} docs
+
+> The full index of the {{ site.Title }} {{ $version }} docs.
+
+These pages are for {{ $version }} only. For the other versions, see {{ absURL "llms.txt" }}.
+
+## General
+{{ range .Pages }}
+{{- if not (or .Pages .Params.manualLink) }}
+{{ partial "llms-link.llms.txt" . }}
+{{- end }}
+{{- end }}
+{{- range .Pages }}
+{{- if .Pages }}
+
+## {{ .Title }}
+
+{{ partial "llms-link.llms.txt" . }}
+{{- template "llms-pages" (dict "pages" .Pages "indent" "") }}
+{{- end }}
+{{- end }}
+{{ define "llms-pages" }}
+{{- $indent := .indent }}
+{{- range .pages }}
+{{ $indent }}{{ partial "llms-link.llms.txt" . }}
+{{- template "llms-pages" (dict "pages" .Pages "indent" (print $indent "  ")) }}
+{{- end }}
+{{- end -}}

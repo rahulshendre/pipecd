@@ -72,6 +72,25 @@ style = "tango"
 # Uncomment if you want your chosen highlight style used for code blocks without a specified language
 # guessSyntax = "true"
 
+# llms.txt is an index of the docs for AI tools. See https://llmstxt.org/.
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ["HTML", "RSS", "llms"]
+
+# Publish an llms.txt for each of these docs versions.
+# Don't update the versions here manually. hack/gen-release-docs.sh does.
+[[cascade]]
+outputs = ["HTML", "RSS", "llms"]
+[cascade.target]
+kind = "section"
+# Without "{,/}", Hugo reads the ".x" at the end as a file extension and fails.
+path = "{/docs-v1.0.x,/docs-v0.58.x}{,/}"
+
 # Everything below this are Site Params
 
 [[menu.main]]

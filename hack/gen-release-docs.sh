@@ -61,6 +61,10 @@ EOT
 tail -n +$LINE_NUM docs/config.toml >> docs/config.toml.tmp
 mv docs/config.toml.tmp docs/config.toml
 
+# Update the version that is listed in llms.txt
+sed "/^path = /s|docs-${VERSION%%.*}\.[0-9]*\.x|docs-$VERSION|" docs/config.toml > docs/config.toml.tmp
+mv docs/config.toml.tmp docs/config.toml
+
 # Update docs/main.go
 sed "s/const latestPath.*/const latestPath = \"\/docs-"$VERSION"\/\"/g" docs/main.go > docs/main.go.tmp
 mv docs/main.go.tmp docs/main.go

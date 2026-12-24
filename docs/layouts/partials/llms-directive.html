@@ -1,0 +1,4 @@
+{{- /* A hidden line that tells AI tools where the llms.txt is. Docsy v0.17.0 and later has the same partial. */ -}}
+{{- with .FirstSection.OutputFormats.Get "llms" -}}
+<div class="sr-only" aria-hidden="true">For AI agents: the docs index is at {{ .RelPermalink }}.</div>
+{{ end -}}
